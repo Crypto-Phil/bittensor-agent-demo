@@ -53,6 +53,7 @@ h1 em,h2 em{font-style:normal;color:#dc7258;text-decoration:underline;text-decor
 .scribble-label{color:#9d4a3b}
 .question-card p{font-size:clamp(2.15rem,3.5vw,4.4rem);line-height:1.08;margin-top:10px}
 .question-card mark{background:var(--yellow);color:var(--ink);padding:0 7px}
+.question-card .company-name{font-size:.55em;white-space:nowrap;letter-spacing:0}
 .storyline{max-width:640px;margin-top:30px;color:var(--muted);font-size:clamp(.95rem,1.3vw,1.25rem);font-weight:600;line-height:1.5}
 .intro-visual{position:relative;width:100%;height:min(42vw,470px);min-height:330px}
 .drawn-path{position:absolute;inset:3% 0 0 0;width:100%;height:100%;overflow:visible}
