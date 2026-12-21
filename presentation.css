@@ -130,13 +130,14 @@ h1 em,h2 em{font-style:normal;color:#dc7258;text-decoration:underline;text-decor
 .answer-bottom details{position:relative;flex:none}
 .answer-bottom summary{cursor:pointer;font-weight:850;text-decoration:underline;text-decoration-style:wavy;text-underline-offset:4px}
 .answer-bottom pre{position:absolute;right:0;bottom:calc(100% + 12px);z-index:3;width:min(600px,70vw);max-height:280px;overflow:auto;padding:16px;border:2px solid var(--line);border-radius:10px;background:#fff;font: .78rem/1.5 ui-monospace,SFMono-Regular,monospace;white-space:pre-wrap;box-shadow:5px 6px 0 #27303f33}
-.controls{min-height:71px;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:14px 4px 0}
-.control-left,.control-right{display:flex;align-items:center;gap:12px}
+.controls{min-height:71px;display:flex;align-items:center;justify-content:flex-start;gap:28px;padding:14px 4px 0}
+.control-buttons,.control-meta{display:flex;align-items:center;gap:12px}
 .slide-counter{display:inline-block;min-width:72px;font:1.15rem var(--hand);font-weight:850}
 .control-hint{font-size:.75rem;color:#687383}
 .controls button{border:2px solid var(--line);border-radius:8px 11px 7px 10px;background:#fffefa;padding:10px 16px;box-shadow:3px 3px 0 var(--line);font-size:.85rem;font-weight:850;color:var(--ink)}
 .controls .next-button{background:var(--yellow);min-width:155px}
 .controls button:disabled{opacity:.35;cursor:default;transform:none;box-shadow:2px 2px 0 var(--line)}
+@media(max-width:700px){.controls{flex-wrap:wrap;gap:6px 16px}}
 @media(max-height:850px){.app-shell{min-height:620px}.slide-content{padding-top:25px;padding-bottom:22px}h1{font-size:clamp(2.5rem,4.5vw,4.8rem);margin:18px 0}h2{font-size:clamp(2rem,3.4vw,4rem);margin:10px 0 18px}.asset-card{min-height:220px}.conversion{margin:18px 0}.chain-route{margin:18px auto}.chain-node{height:140px}.mint-recipe{padding:18px}.gamma-doodle{width:155px;height:155px;font-size:6rem}.prompt-card{min-height:220px}.remaining-title{margin-top:14px}}
 @media(max-height:850px){.intro h1{font-size:clamp(2.5rem,4.5vw,5.5rem);margin:18px 0 22px}}
 @media(max-width:1100px){.brand{display:none}.chapter{font-size:.64rem;padding:6px}.chapter:not([aria-current="step"]){font-size:0;gap:0;padding:7px}.chapter:not([aria-current="step"]) .chapter-dot{width:8px;height:8px}.mint-grid{grid-template-columns:1fr .4fr}.gamma-doodle{width:150px;height:150px;font-size:6rem}}
