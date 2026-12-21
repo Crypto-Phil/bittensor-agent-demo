@@ -4,7 +4,7 @@ Open http://127.0.0.1:8766/ at 1920 × 1080 if possible. Click **↻** once to s
 
 | Click | What the audience sees | Suggested line |
 | --- | --- | --- |
-| 1 · Intro | “From ETH on Base to DeepSeek on Bittensor Subnet 53 (ENGY)” and the question | “We’re taking ten dollars of ETH on Base all the way to a real DeepSeek answer on Bittensor’s engy subnet.” |
+| 1 · Intro | “At which price should I short $ANT (Antropic)?” with the Base → ENGY route beneath it | “We’re taking ten dollars of ETH on Base all the way to a real DeepSeek answer on Bittensor’s engy subnet.” |
 | 2 · Fund | Dedicated Base address and starting ETH | “We started with roughly ten dollars of ETH in this fresh PoC wallet.” |
 | 3 · Swap | 0.0057 ETH → 0.050476670 Base TAO | “A real Uniswap swap gave us canonical TAO on Base. The receipt is linked here.” |
 | 4 · Bridge | Base → Finney with the CCIP explorer link | “ForeverMoney bridged native TAO to this Finney coldkey. The CCIP message and destination balance both confirm delivery.” |
