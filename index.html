@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ee">
+  <title>The $10 on-chain AI challenge</title>
+  <link rel="stylesheet" href="presentation.css">
+  <script src="presentation.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#slide-1" aria-label="Restart presentation"><span class="brand-mark">↗</span><span>ON-CHAIN<br><strong>PROOF</strong></span></a>
+      <nav class="chapters" id="chapters" aria-label="Presentation chapters"></nav>
+      <div class="top-actions">
+        <span class="live-indicator"><i></i><span id="syncState">Loading live proof</span></span>
+        <button class="icon-button" id="syncBtn" type="button" title="Refresh status data" aria-label="Refresh status data">↻</button>
+        <button class="icon-button" id="fullscreenBtn" type="button" title="Toggle fullscreen" aria-label="Toggle fullscreen">⛶</button>
+      </div>
+    </header>
+
+    <div class="status-banner" id="statusBanner" role="status" hidden></div>
+
+    <main class="deck" id="deck">
+      <div class="paper-grain" aria-hidden="true"></div>
+
+      <section class="slide intro" data-slide="0" aria-labelledby="introTitle">
+        <div class="slide-content intro-grid">
+          <div class="intro-copy">
+            <span class="kicker"><span class="star">✳</span> A REAL $10 MAINNET EXPERIMENT</span>
+            <h1 id="introTitle">From ETH on Base<br>to <em>DeepSeek</em> on<br>Bittensor Subnet 53 <span class="engy-name">(ENGY)</span></h1>
+            <div class="question-card">
+              <span class="scribble-label">THE QUESTION</span>
+              <p>AT WHICH PRICE<br>SHOULD I SHORT <mark>ANT?</mark></p>
+            </div>
+            <p class="storyline">One wallet. One swap. One bridge. On-chain gamma. A signed inference call.</p>
+          </div>
+          <div class="intro-visual" aria-hidden="true">
+            <div class="orbit orbit-one">BASE<br><small>ETH</small></div>
+            <div class="orbit orbit-two">TAO</div>
+            <div class="orbit orbit-three">γ</div>
+            <div class="orbit orbit-four">AI<span class="spark">✦</span></div>
+            <svg class="drawn-path" viewBox="0 0 500 420" fill="none"><path d="M72 220 C150 85 260 85 280 200 S390 355 450 245" stroke="#27303f" stroke-width="4" stroke-linecap="round" stroke-dasharray="10 12"/><path d="M435 250 L451 246 L444 228" stroke="#27303f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </div>
+        <div class="slide-footer"><span>Real Base + Finney transactions • no stock trade placed</span><span>Click next to follow the money ↗</span></div>
+      </section>
+
+      <section class="slide" data-slide="1" aria-labelledby="fundTitle" hidden>
+        <div class="slide-content">
+          <div class="step-heading"><span class="step-index">01 / THE START</span><span class="proof-pill" id="fundStatus">Verified on Base</span></div>
+          <h2 id="fundTitle">Start with a <em>funded Base wallet.</em></h2>
+          <div class="split-content">
+            <div>
+              <span class="eyebrow">STARTING AMOUNT</span>
+              <div class="hero-value" id="fundAmount">0.006776307319089535 <small>ETH</small></div>
+              <p class="slide-explain">Approximately $10 in ETH arrived at a dedicated PoC address. This is the whole test budget, including swap, bridge, and gas.</p>
+              <div class="address-card"><span>BASE ADDRESS</span><code id="baseAddress"></code></div>
+            </div>
+            <div class="visual-card wallet-illustration" aria-hidden="true"><span class="doodle-symbol">⌁</span><div class="drawn-wallet"><div class="wallet-flap">BASE<br>ETH</div><span>0x…</span></div><span class="hand-note">our starting point ↗</span></div>
+          </div>
+        </div>
+        <div class="slide-footer"><span>Next: exchange part of the ETH for canonical Base TAO.</span><span id="fundFooter">Wallet funded</span></div>
+      </section>
+
+      <section class="slide" data-slide="2" aria-labelledby="swapTitle" hidden>
+        <div class="slide-content">
+          <div class="step-heading"><span class="step-index">02 / THE SWAP</span><span class="proof-pill" id="swapStatus">Confirmed on Base</span></div>
+          <h2 id="swapTitle">ETH turns into <em>TAO.</em></h2>
+          <div class="conversion">
+            <div class="asset-card"><span>SPENT</span><strong>0.0057</strong><small>Base ETH</small></div>
+            <div class="big-arrow" aria-hidden="true">⟶</div>
+            <div class="asset-card accent-yellow"><span>RECEIVED</span><strong id="swapAmount">0.050476670</strong><small>Base TAO</small></div>
+          </div>
+          <p class="slide-explain centered">The swap used the canonical TAO contract and kept ETH aside for the bridge fee and gas.</p>
+          <a class="evidence-link" id="swapLink" href="#" target="_blank" rel="noopener noreferrer">View swap on BaseScan ↗</a>
+        </div>
+        <div class="slide-footer"><span>Proof: on-chain Uniswap v3 receipt and actual TAO balance.</span><span>One asset, two chains.</span></div>
+      </section>
+
+      <section class="slide" data-slide="3" aria-labelledby="bridgeTitle" hidden>
+        <div class="slide-content">
+          <div class="step-heading"><span class="step-index">03 / THE BRIDGE</span><span class="proof-pill" id="bridgeStatus">Delivered on Finney</span></div>
+          <h2 id="bridgeTitle">TAO crosses to <em>Finney.</em></h2>
+          <div class="chain-route"><div class="chain-node"><span>FROM</span><strong>BASE</strong><small>wrapped TAO</small></div><div class="route-line"><span class="route-dot"></span><span>CCIP MESSAGE</span><span class="route-dot"></span></div><div class="chain-node accent-blue"><span>TO</span><strong>FINNEY</strong><small>native TAO</small></div></div>
+          <div class="delivery-row"><div><span class="eyebrow">DELIVERED</span><strong id="bridgeAmount">0.050476670 TAO</strong></div><div><span class="eyebrow">DESTINATION COLDKEY</span><code id="coldAddress"></code></div></div>
+          <a class="evidence-link" id="ccipLink" href="#" target="_blank" rel="noopener noreferrer">Open CCIP Explorer ↗</a>
+        </div>
+        <div class="slide-footer"><span>Source receipt + CCIP delivery + Finney balance verified.</span><span>Now native TAO can pay on Bittensor.</span></div>
+      </section>
+
+      <section class="slide" data-slide="4" aria-labelledby="mintTitle" hidden>
+        <div class="slide-content">
+          <div class="step-heading"><span class="step-index">04 / THE MINT</span><span class="proof-pill" id="mintStatus">Confirmed on Finney</span></div>
+          <h2 id="mintTitle">TAO becomes <em>gamma.</em></h2>
+          <div class="mint-grid"><div class="mint-recipe"><div><span>0.045 TAO</span><small>spent by coldkey</small></div><b>⟶</b><div><span>1.642458454 α</span><small>bought + burned</small></div><b>⟶</b><div class="gamma-result"><span id="mintAmount">7.46961743 γ</span><small>minted to hotkey deposit</small></div></div><div class="gamma-doodle" aria-hidden="true">γ<span>✳</span></div></div>
+          <p class="slide-explain">Gamma is the SN53 payment balance. The coldkey funded a deposit controlled for spending by the dedicated hotkey.</p>
+          <a class="evidence-link" id="mintLink" href="#" target="_blank" rel="noopener noreferrer">View mint extrinsic ↗</a>
+        </div>
+        <div class="slide-footer"><span>Gamma is service credit on SN53; it cannot turn back into TAO.</span><span>Next: pay engy.</span></div>
+      </section>
+
+      <section class="slide" data-slide="5" aria-labelledby="spendTitle" hidden>
+        <div class="slide-content">
+          <div class="step-heading"><span class="step-index">05 / THE PAYMENT</span><span class="proof-pill" id="spendStatus">On-chain spend verified</span></div>
+          <h2 id="spendTitle">Spend gamma. <em>Unlock engy.</em></h2>
+          <div class="conversion spend-conversion"><div class="asset-card accent-purple"><span>SPENT ON SN53</span><strong>1 γ</strong><small>from hotkey deposit</small></div><div class="big-arrow" aria-hidden="true">⟶</div><div class="asset-card accent-green"><span>CREDITED BY ENGY</span><strong id="creditCreated">$1.05</strong><small>prepaid API credit, incl. 5% bonus</small></div></div>
+          <p class="slide-explain centered">The hotkey signed an on-chain spend to engy’s published SN53 service. engy then credited the same hotkey for API use.</p>
+          <a class="evidence-link" id="spendLink" href="#" target="_blank" rel="noopener noreferrer">View gamma spend ↗</a>
+        </div>
+        <div class="slide-footer"><span>Gamma left in the deposit: <strong id="spendGammaLeft">6.46961743 γ</strong></span><span>Next: ask DeepSeek.</span></div>
+      </section>
+
+      <section class="slide" data-slide="6" aria-labelledby="askTitle" hidden>
+        <div class="slide-content">
+          <div class="step-heading"><span class="step-index">06 / THE INFERENCE</span><span class="proof-pill" id="askStatus">HTTP 200</span></div>
+          <h2 id="askTitle">The hotkey signs.<br><em>DeepSeek answers.</em></h2>
+          <div class="ask-layout"><div class="prompt-card"><span>THE SIGNED PROMPT</span><p>“At which price should I short Anthropic (NASDAQ: ANT)?”</p><small>With independently verified Dec 21 close, high, and low.</small></div><div class="ask-details"><div><span>MODEL</span><strong id="modelName">deepseek-v4.1-flash</strong></div><div><span>AUTH</span><strong>btauth/1 hotkey signature</strong></div><div><span>SELECTED REQUEST COST</span><strong id="requestCost">$0.000059</strong></div></div></div>
+          <div class="handwritten-callout">No API key. The on-chain gamma payment gave this hotkey access. ↗</div>
+        </div>
+        <div class="slide-footer"><span>One signed request, one measured response.</span><span>Next: reveal the answer and what remains.</span></div>
+      </section>
+
+      <section class="slide finale" data-slide="7" aria-labelledby="answerTitle" hidden>
+        <div class="slide-content">
+          <div class="step-heading"><span class="step-index">07 / THE RESULT</span><span class="proof-pill">REAL RESPONSE • NO TRADE</span></div>
+          <h2 id="answerTitle">DeepSeek's <em>conditional answer.</em></h2>
+          <p class="answer-condition" id="answerCondition">Only after a failed retest below the day's high.</p>
+          <div class="answer-grid"><div class="price-card entry"><span>IF TRIGGERED, ENTER</span><strong id="entryPrice">$150.20</strong><small>conditional short</small></div><div class="price-card stop"><span>INVALIDATION / STOP</span><strong id="stopPrice">$152.20</strong><small>above entry</small></div><div class="price-card target"><span>ILLUSTRATIVE TARGET</span><strong id="targetPrice">$138.00</strong><small>below entry</small></div></div>
+          <div class="remaining-title"><span>WHAT'S LEFT AFTER THE DEMO</span><span id="balanceTime">Live balance snapshot</span></div>
+          <div class="remaining-grid"><div class="remaining-card focus"><span>SN53 GAMMA LEFT</span><strong id="gammaLeft">6.46961743 γ</strong><small>in the Finney hotkey deposit</small></div><div class="remaining-card focus-green"><span>ENGY CREDIT LEFT</span><strong id="engyLeft">$1.049808</strong><small>prepaid DeepSeek/API usage</small></div><div class="remaining-card"><span>FINNEY TAO</span><strong id="finneyLeft">0.004813624 TAO</strong><small>liquid in coldkey</small></div><div class="remaining-card"><span>BASE ETH</span><strong id="baseLeft">0.0005144558 ETH</strong><small>liquid in Base wallet</small></div></div>
+          <div class="answer-bottom"><span>Gamma and engy credit are separate balances. The 1 γ already spent created $1.05 credit; <span id="creditUsed">$0.000192</span> was used across three requests.</span><details><summary>Read the full model response</summary><pre id="fullAnswer"></pre></details></div>
+        </div>
+        <div class="slide-footer"><span>Illustrative model output, not a trade or recommendation. Price data: <a href="https://stockanalysis.com/stocks/ant/history/" target="_blank" rel="noopener noreferrer">https://stockanalysis.com/stocks/ant/history/</a></span><span>The proof is complete ✓</span></div>
+      </section>
+    </main>
+
+    <footer class="controls"><div class="control-left"><span class="slide-counter" id="slideCounter">01 / 08</span><span class="control-hint">Click next or use ← → / Space</span></div><div class="control-right"><button id="previousBtn" type="button">← Previous</button><button id="nextBtn" class="next-button" type="button">Start the proof →</button></div></footer>
+  </div>
+</body>
+</html>

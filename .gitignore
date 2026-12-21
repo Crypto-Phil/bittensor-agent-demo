@@ -1,0 +1,27 @@
+# Public snapshot: only reviewed source and on-chain evidence may be tracked.
+*
+!.gitignore
+!README.md
+!RESULTS.md
+!VIDEO_SCRIPT.md
+!index.html
+!presentation.css
+!presentation.js
+!dashboard.html
+!requirements.txt
+!create_poc_keys.py
+!quote_swap.py
+!swap_base.py
+!bridge_base.py
+!gamma_exec.py
+!infer_once.py
+!update_status.py
+!public_wallets.json
+!status.json
+!swap_receipts.json
+!bridge_plan.json
+!bridge_checkpoint.json
+!bridge_receipts.json
+!gamma_mint_result.json
+!gamma_spend_result.json
+!inference_result_verified.json

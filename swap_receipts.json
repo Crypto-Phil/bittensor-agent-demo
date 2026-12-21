@@ -1,0 +1,32 @@
+{
+  "inputWei": 5700000000000000,
+  "quotedOutWei": 50476670352130283,
+  "minimumOutWei": 49971903648608980,
+  "ethBeforeWei": 6776307319089535,
+  "transactions": {
+    "wrap": {
+      "hash": "0xafd3eba5d4a3268edf4e89e54e94bdf5c47ced3ff791202f7e0c19f3ec494bed",
+      "status": "confirmed",
+      "block": 73497517,
+      "gasUsed": 44866,
+      "gasPriceWei": 9000000
+    },
+    "approve": {
+      "hash": "0xba2945fd26b8d93feec2d0474080ed842a9a9cfca38f5f8e9792f7cde11b1cfb",
+      "status": "confirmed",
+      "block": 73497527,
+      "gasUsed": 46031,
+      "gasPriceWei": 9000000
+    },
+    "swap": {
+      "hash": "0xed164c7410828cb1769bdfd70c03d30b74a5aee790872789ab84c6b95cacbe0a",
+      "status": "confirmed",
+      "block": 73497538,
+      "gasUsed": 116473,
+      "gasPriceWei": 9000000
+    }
+  },
+  "taoAfterWei": 50476670352130283,
+  "ethAfterWei": 1074437838909656,
+  "wethAfterWei": 0
+}

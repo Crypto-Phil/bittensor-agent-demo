@@ -1,0 +1,17 @@
+{
+  "success": true,
+  "message": "Success",
+  "block_hash": "0xa8aaf08db2479742e2a0a211c58103da75d38184fc6c9d713a3cc5ce601853eb",
+  "extrinsic_id": "9773886-0013",
+  "explorer_url": "https://taomarketcap.com/extrinsics/9773886-0013",
+  "fee_tao": 0.000663046,
+  "data": {
+    "minted": {
+      "hotkey_ss58": "5FeyULjRHraZH5RfiM5miAZh9waUd7mijzPj64qEfmLXgwF4",
+      "daily_spend_cap_gamma": null,
+      "alpha_burned": "1.642458454",
+      "tao_value": "0.044966779",
+      "gamma": "7.46961743"
+    }
+  }
+}

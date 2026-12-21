@@ -1,0 +1,37 @@
+{
+  "exactNetworkFeeWei": "555572609436441",
+  "transactionValueWei": "566684061625170",
+  "partnerFeeWei": "0",
+  "partnerFeeWaived": false,
+  "plan": {
+    "version": "1",
+    "deploymentVersion": "1.10.0",
+    "action": "bridge.base-to-subtensor",
+    "summary": "Bridge 50476670000000000 wei of wrapped TAO from Base to 5HGN6vbBN4y1nYpHLFNocyc3Pygro8ERCWyZzpyoVWbUQFYK.",
+    "steps": [
+      {
+        "kind": "approval",
+        "label": "Approve wrapped TAO for the ForeverMoney gateway",
+        "transaction": {
+          "chainId": 8453,
+          "from": "0x59221172aFdEe45cA45B2B719dC9D96Ec994D4Cb",
+          "to": "0xf3081494B87e8D5fb7960f066E931D1D0e6E3d67",
+          "data": "0x095ea7b30000000000000000000000001da2415229b614c787e145d1d7346eb496319c5200000000000000000000000000000000000000000000000000b3544390cb6c00",
+          "value": "0"
+        }
+      },
+      {
+        "kind": "transaction",
+        "label": "Bridge wrapped TAO from Base to Subtensor (liquid)",
+        "transaction": {
+          "chainId": 8453,
+          "from": "0x59221172aFdEe45cA45B2B719dC9D96Ec994D4Cb",
+          "to": "0x1da2415229b614C787e145D1D7346eb496319C52",
+          "data": "0xb005e4cf000000000000000000000000f3081494b87e8d5fb7960f066e931d1d0e6e3d6700000000000000000000000000000000000000000000000000b3544390cb6c00e6119d104f8e77b071ef35dc0864ee2904d38cdc16fa120cfb0a2c18b21a885700000000000000000000000059221172afdee45ca45b2b719dc9d96ec994d4cb000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000b3544390cb6c0000000000000000000000000000000000000000000000000000000000000493e0",
+          "value": "566684061625170"
+        }
+      }
+    ],
+    "hash": "0xdb99f20859d9c6de00df9e78d6bc84d2cb370389de7238c0a20c7f1dadce8ee7"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "purpose": "bittensor-agent-demo-$10-poc",
+  "chainId": 8453,
+  "base": "0x59221172aFdEe45cA45B2B719dC9D96Ec994D4Cb",
+  "coldkey": "5HGN6vbBN4y1nYpHLFNocyc3Pygro8ERCWyZzpyoVWbUQFYK",
+  "hotkey": "5FeyULjRHraZH5RfiM5miAZh9waUd7mijzPj64qEfmLXgwF4",
+  "secretNames": {
+    "base": "bittensor-agent-demo-base-private-key",
+    "coldkey": "bittensor-agent-demo-finney-coldkey-mnemonic",
+    "hotkey": "bittensor-agent-demo-finney-hotkey-mnemonic"
+  }
+}

@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>On-chain AI challenge · Bittensor demo</title>
+  <style>
+    :root{color-scheme:light;--ink:#242936;--muted:#5d6674;--paper:#fbfaf5;--blue:#dceafb;--line:#2e3440;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;color:var(--ink);background-color:#f8f7f1;background-image:radial-gradient(#d8dce0 1px,transparent 1px);background-size:22px 22px}
+    button,input,select,textarea{font:inherit}
+    button{cursor:pointer}
+    a{color:#245c8d;overflow-wrap:anywhere}
+    h1,h2,.step-title strong,.hero-question,.number{font-family:"Chalkboard SE","Comic Sans MS","Segoe Print",cursive;letter-spacing:-.035em}
+    h1{font-size:clamp(2rem,3.1vw,3.1rem);line-height:1.08;margin:5px 0;transform:rotate(-.3deg)}
+    h2{font-size:1.22rem;margin:0}
+    p{margin:0}
+    .shell{max-width:1760px;margin:auto;padding:24px clamp(18px,3vw,48px) 42px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:16px}
+    .eyebrow{color:#41629a;font-size:.72rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+    .lede,.sub{color:var(--muted);line-height:1.45}
+    .lede{font-size:.9rem}
+    .sub{font-size:.78rem;margin-top:4px}
+    .actions,.flow-controls{display:flex;align-items:center;gap:8px}
+    .actions{flex-wrap:wrap;justify-content:flex-end}
+    .btn,.flow-controls button{background:#fffefa;border:2px solid var(--line);border-radius:8px 10px 7px 9px;box-shadow:2px 3px 0 var(--line);color:var(--ink);padding:8px 11px;font-size:.8rem;font-weight:700;white-space:nowrap}
+    .btn:hover,.flow-controls button:hover{border-color:#286da2;box-shadow:3px 4px 0 #286da244}
+    .btn.primary{background:#ccebdd}
+    .tools{position:relative}
+    .tools summary{list-style:none;cursor:pointer}
+    .tools summary::-webkit-details-marker{display:none}
+    .tools-menu{position:absolute;right:0;top:calc(100% + 8px);z-index:5;display:grid;gap:8px;min-width:150px;padding:10px;border:2px solid var(--line);border-radius:10px;background:var(--paper);box-shadow:4px 5px 0 #29303b33}
+    .run-line{display:flex;align-items:center;flex-wrap:wrap;gap:9px 16px;color:var(--muted);font-size:.75rem;margin:0 0 14px}
+    .run-line>span+span{border-left:1px solid #c6cbd0;padding-left:16px}
+    .run-line .mode{margin-left:auto;border:0;padding:0;display:flex;align-items:center;gap:7px}
+    .tag{padding:4px 7px;border:1.5px solid var(--line);border-radius:6px;background:#d9f1e4;color:#256c4d;font-weight:800;letter-spacing:.08em;font-size:.66rem}
+    .tag.demo{background:#ffedb2;color:#73550d}
+    .dot{width:7px;height:7px;border-radius:50%;background:#82909b;display:inline-block}
+    .dot.live{background:#26a474}
+    .edit{border:0;background:none;color:#245c8d;font-size:.74rem;padding:4px 0;text-decoration:underline;text-decoration-style:wavy;text-underline-offset:3px}
+    .banner{display:none;margin-bottom:14px;padding:9px 12px;border:2px solid var(--line);border-radius:9px;background:#fff0ce;color:#624720;font-size:.8rem}
+    .banner.show{display:block}
+    main{display:grid;gap:15px}
+    .panel{background:#fffefa;border:2px solid var(--line);border-radius:11px 14px 10px 13px;box-shadow:4px 5px 0 #29303b18;padding:17px 19px}
+    .panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+    .funding{display:flex;align-items:center;justify-content:space-between;gap:20px;background:var(--blue);padding:14px 19px}
+    .funding h2{margin-top:2px}
+    .funding-address{display:block;margin:5px 0;font:700 clamp(.88rem,1.4vw,1.16rem) ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}
+    .funding-copy:disabled{opacity:.48;cursor:not-allowed}
+    .flow-panel{overflow:hidden}
+    .flow-hint{color:var(--muted);font-size:.72rem;letter-spacing:.09em;white-space:nowrap}
+    .flow-controls button{width:33px;height:33px;padding:0;font-size:1rem}
+    .flow{display:flex;gap:12px;overflow-x:auto;padding:5px 5px 14px;scroll-snap-type:x mandatory;scrollbar-color:#aab1bb #f3f2ec}
+    .step{flex:1 0 205px;min-width:205px;min-height:320px;display:flex;flex-direction:column;position:relative;padding:15px;border:2px solid var(--line);border-radius:10px 12px 8px 13px;box-shadow:3px 4px 0 #29303b22;background:#eaf1ff;scroll-snap-align:start}
+    .step:nth-child(3n){background:#fff0cf;transform:rotate(.4deg)}
+    .step:nth-child(3n + 1){background:#e5f4ec;transform:rotate(-.4deg)}
+    .step:nth-child(3n + 2){background:#eee8ff}
+    .step.challenge{background:#ffe5dd;min-width:250px;flex-grow:1.15}
+    .step:not(:last-child)::after{content:"→";position:absolute;right:-17px;top:44px;z-index:2;width:25px;height:25px;display:grid;place-items:center;border:2px solid var(--line);border-radius:50%;background:#fffefa;box-shadow:1px 2px 0 #29303b22}
+    .number{width:32px;height:32px;margin-bottom:13px;display:grid;place-items:center;border:2px solid var(--line);border-radius:8px 10px 7px 9px;background:#fffefa;font-size:.88rem;font-weight:800}
+    .step-title{display:grid;gap:6px;margin-bottom:9px}
+    .step-title strong{font-size:1.03rem;line-height:1.2}
+    .pill{justify-self:start;padding:3px 6px;border:1.5px solid var(--line);border-radius:6px;background:#fffefa;font-size:.62rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+    .pill.complete{background:#c7edd8}.pill.active{background:#cce8ff}.pill.failed{background:#ffd3d7}
+    .step p{color:#46515f;font-size:.76rem;line-height:1.43;margin:0 0 5px}
+    .hero-question{font-size:1.35rem!important;line-height:1.25!important;color:var(--ink)!important;font-weight:700;margin:7px 0 12px!important}
+    .challenge-foot{margin-top:auto;color:#46515f;font-size:.74rem;line-height:1.44}
+    .address-inline{display:block;margin:6px 0;font-size:.64rem;color:#245c8d;line-height:1.4;overflow-wrap:anywhere}
+    .holding{margin:6px 0;padding:8px;border:1.5px solid var(--line);border-radius:7px;background:#fffefaab}
+    .holding small{display:block;margin-bottom:2px;color:var(--muted);font-size:.59rem;letter-spacing:.07em;text-transform:uppercase}
+    .holding b{font-size:.82rem;overflow-wrap:anywhere}
+    .meta{display:grid;gap:4px;margin-top:6px;font-size:.68rem;color:#46515f;overflow-wrap:anywhere}
+    .step .edit{align-self:flex-start;margin-top:auto;padding-top:8px}
+    .result .output{min-height:70px;padding:11px 13px;border:1.5px solid var(--line);border-radius:8px;background:#f8f9f7;white-space:pre-wrap;line-height:1.5;font-size:.84rem;overflow-wrap:anywhere}
+    .prompt{margin-bottom:9px;padding-left:9px;border-left:2px solid #4777aa;color:var(--muted);font-size:.76rem;white-space:pre-wrap}
+    .output-meta{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px;color:var(--muted);font-size:.7rem}
+    .technical{padding:2px 4px;color:var(--muted);font-size:.75rem}
+    .technical summary{cursor:pointer}
+    .technical-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:10px}
+    .address{display:grid;gap:5px;padding:9px;border:1px solid #b4bcc4;border-radius:8px;background:#fffefa}
+    .address label{font-size:.64rem;font-weight:750;letter-spacing:.06em;text-transform:uppercase}
+    .address code{color:var(--ink);font-size:.69rem;line-height:1.4;overflow-wrap:anywhere}
+    dialog{width:min(610px,calc(100% - 24px));max-height:90vh;padding:0;border:2px solid var(--line);border-radius:14px;background:#fffefa;color:var(--ink);box-shadow:8px 9px 0 #29303b44}
+    dialog::backdrop{background:#18202a99}
+    form{max-height:90vh;overflow:auto;padding:22px}
+    form h2{margin-bottom:12px}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .field{display:grid;gap:5px;margin-bottom:9px}
+    .field.wide{grid-column:1/-1}
+    .field label{font-size:.73rem;font-weight:700}
+    .field input,.field select,.field textarea{width:100%;padding:9px;border:1.5px solid var(--line);border-radius:8px;background:#fffefa;color:var(--ink)}
+    .field textarea{min-height:78px;resize:vertical}
+    .field :focus{outline:2px solid #83b8dc;outline-offset:1px}
+    .form-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}
+    .help{margin:0 0 12px;color:var(--muted);font-size:.73rem;line-height:1.45}
+    @media(max-width:950px){header{align-items:flex-start;flex-direction:column}.actions{justify-content:flex-start}.run-line .mode{margin-left:0}.technical-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:600px){.shell{padding:16px 14px 36px}.funding{align-items:flex-start;flex-direction:column}.step{flex-basis:240px}.flow-hint{display:none}.technical-grid,.form-grid{grid-template-columns:1fr}.field.wide{grid-column:auto}.run-line>span+span{border:0;padding:0}.actions{gap:6px}}
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <div class="brand">
+        <div class="eyebrow">Base → Finney → engy</div>
+        <h1>DeepSeek, paid on-chain</h1>
+        <p class="lede"><span id="budgetView">$10</span> test: Base ETH to TAO, Finney gamma, and a signed DeepSeek answer.</p>
+      </div>
+      <div class="actions">
+        <button class="btn primary" id="refreshBtn" type="button">↻ Refresh page</button>
+        <button class="btn" id="demoBtn" type="button">Load demo</button>
+        <button class="btn" id="editRunBtn" type="button">Edit run</button>
+        <details class="tools"><summary class="btn">More</summary><div class="tools-menu"><button class="btn" id="importBtn" type="button">Import JSON</button><button class="btn" id="exportBtn" type="button">Export JSON</button></div></details>
+      </div>
+    </header>
+
+    <div class="run-line"><span class="tag" id="runTag">POC</span><strong id="readinessText">Awaiting addresses</strong><span id="runSubtitle">poc-001</span><span id="progressText">0 of 6 complete</span><span id="updatedText">No updates yet</span><span class="mode"><span class="dot" id="modeDot"></span><span id="modeText">Local file</span><button class="edit" id="liveBtn" type="button">Connect live file</button></span></div>
+    <div class="banner" id="banner" role="status"></div>
+
+    <main>
+      <section class="panel funding" aria-labelledby="fundingTitle">
+        <div><div class="eyebrow">Base mainnet · ETH</div><h2 id="fundingTitle">Funding address</h2><code class="funding-address" id="fundingAddress">Awaiting dedicated 0x address</code><p class="sub" id="fundingNote">Preflight pending: verify the wallet, swap output, bridge fee, and gas budget before funding.</p></div>
+        <button class="btn funding-copy" type="button" id="copyFunding" disabled>Copy address</button>
+      </section>
+
+      <section class="panel flow-panel" aria-labelledby="flowTitle">
+        <div class="panel-head"><div><h2 id="flowTitle">The route</h2><p class="sub">Follow the proof from the challenge to the answer.</p></div><div class="flow-controls"><span class="flow-hint">01 → 07</span><button type="button" id="flowPrev" aria-label="Previous card">←</button><button type="button" id="flowNext" aria-label="Next card">→</button></div></div>
+        <div class="flow" id="flow"></div>
+      </section>
+
+      <section class="panel result" aria-labelledby="outputTitle">
+        <div class="panel-head"><div><h2 id="outputTitle">DeepSeek answer</h2><p class="sub">The recorded response and measured charge.</p></div><button class="edit" id="editOutputBtn" type="button">Edit response</button></div>
+        <div class="prompt" id="promptView">Prompt pending</div>
+        <div class="output" id="outputView">No model response yet.</div>
+        <div class="output-meta" id="outputMeta"></div>
+      </section>
+
+      <details class="technical"><summary>Public addresses and run details</summary><div class="technical-grid"><div class="address"><label>Base sender</label><code id="baseWalletView">Not set</code></div><div class="address"><label>Finney coldkey</label><code id="coldkeyView">Not set</code></div><div class="address"><label>Finney hotkey</label><code id="hotkeyView">Not set</code></div><div class="address"><label>engy service hotkey · SN53</label><code id="serviceView">5DXSBCCKH5ENuyHFNaAvtaMfbhEEWpjSJB4rzc4mJfsc1uvJ</code></div></div></details>
+    </main>
+  </div>
+
+  <input id="fileInput" type="file" accept="application/json,.json" hidden>
+
+  <dialog id="runDialog"><form method="dialog" id="runForm">
+    <h2>Run details</h2><p class="help">Enter public addresses only. These fields are for monitoring, not wallet access.</p>
+    <div class="form-grid">
+      <div class="field"><label for="runIdInput">Run ID</label><input id="runIdInput" maxlength="80"></div>
+      <div class="field"><label for="budgetInput">Starting ETH value, USD</label><input id="budgetInput" type="number" min="0" step="0.01"></div>
+      <div class="field wide"><label for="baseInput">Base wallet address</label><input id="baseInput" autocomplete="off"></div>
+      <div class="field"><label for="baseEthInput">Base ETH holding</label><input id="baseEthInput" placeholder="e.g. 0.0028 ETH"></div>
+      <div class="field"><label for="baseTaoInput">Base TAO holding</label><input id="baseTaoInput" placeholder="e.g. 0.047 TAO"></div>
+      <div class="field wide"><label for="coldInput">Finney coldkey SS58</label><input id="coldInput" autocomplete="off"></div>
+      <div class="field wide"><label for="finneyTaoInput">Bridged Finney TAO holding</label><input id="finneyTaoInput" placeholder="e.g. 0.047 TAO"></div>
+      <div class="field wide"><label for="hotInput">Finney hotkey SS58</label><input id="hotInput" autocomplete="off"></div>
+    </div>
+    <div class="form-actions"><button class="btn ghost" value="cancel">Cancel</button><button class="btn primary" id="saveRunBtn" value="save">Save</button></div>
+  </form></dialog>
+
+  <dialog id="stageDialog"><form method="dialog" id="stageForm">
+    <h2 id="stageDialogTitle">Update step</h2>
+    <div class="form-grid">
+      <div class="field"><label for="stageStatusInput">Status</label><select id="stageStatusInput"><option value="pending">Pending</option><option value="active">In progress</option><option value="complete">Complete</option><option value="failed">Needs attention</option></select></div>
+      <div class="field"><label for="stageAmountInput">Amount / result</label><input id="stageAmountInput" placeholder="e.g. 0.025 TAO"></div>
+      <div class="field wide"><label for="stageSummaryInput">What happened</label><input id="stageSummaryInput" maxlength="240"></div>
+      <div class="field wide"><label for="stageTxInput">Transaction hash or message ID</label><input id="stageTxInput" autocomplete="off"></div>
+      <div class="field wide"><label for="stageLinkInput">Transaction or evidence URL (optional)</label><input id="stageLinkInput" type="url" placeholder="https://…"></div>
+      <div class="field wide"><label for="stageDetailsInput">Details</label><textarea id="stageDetailsInput" placeholder="Quote, fee, block, error, balance…"></textarea></div>
+    </div>
+    <div class="form-actions"><button class="btn ghost" value="cancel">Cancel</button><button class="btn primary" value="save">Save step</button></div>
+  </form></dialog>
+
+  <dialog id="outputDialog"><form method="dialog" id="outputForm">
+    <h2>Record model response</h2>
+    <div class="form-grid">
+      <div class="field wide"><label for="promptInput">Prompt sent</label><textarea id="promptInput"></textarea></div>
+      <div class="field"><label for="modelInput">Model ID</label><input id="modelInput"></div>
+      <div class="field"><label for="costInput">Charged USD</label><input id="costInput" type="number" min="0" step="0.000001"></div>
+      <div class="field wide"><label for="responseInput">Response text</label><textarea id="responseInput" style="min-height:170px"></textarea></div>
+      <div class="field wide"><label for="requestInput">Request ID / usage note</label><input id="requestInput"></div>
+    </div>
+    <div class="form-actions"><button class="btn ghost" value="cancel">Cancel</button><button class="btn primary" value="save">Save response</button></div>
+  </form></dialog>
+
+  <script>
+    "use strict";
+    const STAGES = [
+      ["wallet", "Setup · Fund Base wallet", "Fund the 0x address with approximately $10 in Base ETH."],
+      ["swap", "Swap ETH → TAO", "Swap part of the ETH for canonical Base TAO, reserving gas and bridge fees."],
+      ["bridge", "Bridge TAO → Finney", "Bridge TAO to the Finney coldkey and verify the received holding."],
+      ["mint", "Mint SN53 gamma", "Use TAO to buy and burn alpha; credit the hotkey deposit."],
+      ["spend", "Spend gamma at engy", "Hotkey pays the published SN53 service and receives API credit."],
+      ["inference", "Ask DeepSeek", "Send a signed request and record the answer and usage."]
+    ];
+    const SERVICE = "5DXSBCCKH5ENuyHFNaAvtaMfbhEEWpjSJB4rzc4mJfsc1uvJ";
+    const STORAGE = "bittensor-agent-demo_monitor_v1";
+    const LIVE_PREF = "bittensor-agent-demo_live_v1";
+    const $ = id => document.getElementById(id);
+    const blank = () => ({version:1,runId:"poc-001",demo:false,updatedAt:"",budgetUsd:10,wallets:{base:"",coldkey:"",hotkey:"",service:SERVICE},holdings:{baseEth:"",baseTao:"",finneyTao:""},stages:Object.fromEntries(STAGES.map(([id])=>[id,{status:"pending",summary:"",amount:"",txHash:"",txUrl:"",messageId:"",details:"",at:""}])),output:{prompt:"At what price should I short Anthropic (NASDAQ: ANT)?",model:"",text:"",costUsd:"",requestId:""}});
+    const example = () => { const x=blank(); x.demo=true; x.runId="demo-run"; x.wallets.base="0x1234…demo"; x.wallets.coldkey="5DemoColdkey…"; x.wallets.hotkey="5DemoHotkey…"; x.holdings={baseEth:"0.0018 ETH",baseTao:"0.047 TAO",finneyTao:"0.047 TAO"}; const examples={wallet:["complete","$10 Base ETH","Test wallet funded"],swap:["complete","0.047 TAO received","Base ETH swapped for canonical TAO"],bridge:["complete","0.047 TAO","CCIP delivery confirmed on Finney"],mint:["complete","2.4 gamma","SN53 alpha bought and burned"],spend:["complete","1 gamma","engy credited the spending hotkey"],inference:["complete","HTTP 200","DeepSeek response received"]}; for(const [id,[status,amount,summary]] of Object.entries(examples)) Object.assign(x.stages[id],{status,amount,summary,at:"DEMO"}); x.output={prompt:"At what price should I short Anthropic (NASDAQ: ANT)? Assume an independently verified current quote is supplied.",model:"deepseek-v4.1-flash",text:"DEMO OUTPUT — This is sample content, not a model response. A live answer and its measured cost will appear here after the gamma-funded inference call.",costUsd:"0.0001",requestId:"DEMO"}; x.updatedAt=new Date().toISOString(); return x; };
+    function normalize(input) { if(!input || typeof input!=="object" || Array.isArray(input)) throw Error("Expected a JSON object."); const base=blank(); const data={...base,...input,wallets:{...base.wallets,...(input.wallets||{})},holdings:{...base.holdings,...(input.holdings||{})},stages:{...base.stages},output:{...base.output,...(input.output||{})}}; for(const [id] of STAGES){ const item=input.stages?.[id]||{}; data.stages[id]={...base.stages[id],...item}; if(!["pending","active","complete","failed"].includes(data.stages[id].status)) data.stages[id].status="pending"; } data.version=1; return data; }
+    let data; try { data=normalize(JSON.parse(localStorage.getItem(STORAGE)||"null")); } catch { data=blank(); }
+    let live=false, timer=null, selectedStage="wallet";
+    function save(){if(live)stopLive();data.updatedAt=new Date().toISOString();try{localStorage.setItem(STORAGE,JSON.stringify(data));}catch{}render();}
+    function el(tag,cls,content){const n=document.createElement(tag);if(cls)n.className=cls;if(content!==undefined)n.textContent=String(content);return n;}
+    function text(id,value,fallback="Not set"){$(id).textContent=String(value??"").trim()||fallback;}
+    function validLink(raw){try{const u=new URL(raw);return ["https:","http:"].includes(u.protocol)?u.href:null;}catch{return null;}}
+    function isBaseAddress(value){return /^0x[a-fA-F0-9]{40}$/.test(String(value||""));}
+    function short(value){const s=String(value||"");return s.length>25?s.slice(0,13)+"…"+s.slice(-8):s;}
+    function formatDate(value){if(!value)return "No updates yet";const d=new Date(value);return Number.isNaN(d.getTime())?String(value):d.toLocaleString();}
+    function banner(message){const b=$("banner");b.textContent=message;b.classList.add("show");setTimeout(()=>{if(b.textContent===message)b.classList.remove("show")},6500);}
+    function render(){
+      const complete=STAGES.filter(([id])=>data.stages[id].status==="complete").length;
+      text("progressText",`${complete} of ${STAGES.length} complete`);text("updatedText",formatDate(data.updatedAt));
+      text("runSubtitle",data.runId||"Unnamed run");
+      const tag=$("runTag");tag.textContent=data.demo?"DEMO":"POC";tag.classList.toggle("demo",!!data.demo);
+      text("readinessText",data.demo?"Sample run":complete===STAGES.length?"Proof complete":!isBaseAddress(data.wallets.base)?"Awaiting Base address":!data.wallets.coldkey||!data.wallets.hotkey?"Awaiting Finney addresses":"Execution setup pending");
+      text("budgetView",`$${Number(data.budgetUsd||0).toFixed(2)}`);
+      text("baseWalletView",data.wallets.base);text("coldkeyView",data.wallets.coldkey);text("hotkeyView",data.wallets.hotkey);text("serviceView",data.wallets.service);
+      const fundable=isBaseAddress(data.wallets.base)&&!data.demo;
+      text("fundingAddress",fundable?data.wallets.base:"Awaiting dedicated 0x address");
+      text("fundingNote",fundable?(data.stages.wallet.status==="complete"?"Base mainnet PoC wallet funded. The flow below shows verified transactions and current holdings.":"Base mainnet ETH. Verify this address in your own wallet; check swap output, bridge fee, and gas budget before funding."):"No funding address is recorded. Do not send funds to a demo or placeholder address.");
+      $("copyFunding").disabled=!fundable;
+      const flow=$("flow");flow.replaceChildren();
+      const challenge=el("article","step challenge");
+      challenge.append(el("div","number","01"));
+      const challengeTitle=el("div","step-title");challengeTitle.append(el("strong","","The challenge"),el("span","pill active","Pure on-chain access"));challenge.append(challengeTitle);
+      challenge.append(el("p","hero-question","At what price should I short Anthropic?"));
+      challenge.append(el("div","challenge-foot","Access DeepSeek on engy using TAO and SN53 gamma. The signed prompt includes a separately verified, timestamped ANT quote."));
+      flow.append(challenge);
+      STAGES.forEach(([id,title,description],i)=>{
+        const item=data.stages[id],row=el("article",`step ${item.status}`),number=el("div","number",item.status==="complete"?"✓":String(i+2).padStart(2,"0"));
+        const body=el("div"),heading=el("div","step-title"),label=el("strong","",title),pill=el("span",`pill ${item.status}`,({pending:"Pending",active:"In progress",complete:"Complete",failed:"Needs attention"})[item.status]);heading.append(label,pill);body.append(heading,el("p","",item.summary||description));
+        const holding=(label,value)=>{const box=el("div","holding");box.append(el("small","",label),el("b","",value||"Awaiting verified balance"));body.append(box);};
+        if(id==="wallet"){body.append(el("code","address-inline",data.wallets.base||"0x address pending"));holding("Base ETH",data.holdings.baseEth);holding("Base TAO",data.holdings.baseTao);}
+        if(id==="swap")holding("TAO received",item.amount||data.holdings.baseTao);
+        if(id==="bridge"){body.append(el("code","address-inline",data.wallets.coldkey||"Finney address pending"));holding("TAO delivered",item.amount);holding("Current Finney TAO",data.holdings.finneyTao);}
+        const meta=el("div","meta");if(item.amount&&!(["wallet","swap","bridge"].includes(id)))meta.append(el("span","",item.amount));if(item.txHash){const url=validLink(item.txUrl);if(url){const a=el("a","",`TX ${short(item.txHash)}`);a.href=url;a.target="_blank";a.rel="noopener noreferrer";meta.append(a);}else meta.append(el("span","",`TX ${short(item.txHash)}`));}if(id==="bridge"&&/^0x[a-fA-F0-9]{64}$/.test(item.messageId||"")){const a=el("a","","CCIP explorer ↗");a.href=`https://ccip.chain.link/msg/${item.messageId}`;a.target="_blank";a.rel="noopener noreferrer";a.title=a.href;meta.append(a);}if(item.at)meta.append(el("span","",formatDate(item.at)));if(item.details)meta.append(el("span","",item.details));body.append(meta);
+        if(id==="inference"&&data.output.model)body.append(el("div","holding",data.output.model));
+        const edit=el("button","edit","Edit step");edit.type="button";edit.addEventListener("click",()=>openStage(id));row.append(number,body,edit);flow.append(row);
+      });
+      text("promptView",data.output.prompt,"Prompt pending");text("outputView",data.output.text,"No model response yet.");
+      const om=$("outputMeta");om.replaceChildren();for(const v of [data.output.model&&`Model: ${data.output.model}`,data.output.costUsd!==""&&`Charged: $${data.output.costUsd}`,data.output.requestId&&`Request: ${data.output.requestId}`])if(v)om.append(el("span","",v));
+      $("modeDot").classList.toggle("live",live);text("modeText",live?"Live · status.json (3s)":"Local file / manual edits");text("liveBtn",live?"Disconnect":"Connect live file");
+    }
+    function openStage(id){selectedStage=id;const item=data.stages[id];text("stageDialogTitle",`Update ${STAGES.find(([key])=>key===id)[1]}`);for(const [field,input] of [["status","stageStatusInput"],["amount","stageAmountInput"],["summary","stageSummaryInput"],["txHash","stageTxInput"],["txUrl","stageLinkInput"],["details","stageDetailsInput"]])$(input).value=item[field]||"";$("stageDialog").showModal();}
+    $("stageForm").addEventListener("submit",e=>{if(e.submitter?.value!=="save")return;const item=data.stages[selectedStage];for(const [field,input] of [["status","stageStatusInput"],["amount","stageAmountInput"],["summary","stageSummaryInput"],["txHash","stageTxInput"],["txUrl","stageLinkInput"],["details","stageDetailsInput"]])item[field]=$(input).value.trim();item.at=new Date().toISOString();data.demo=false;save();});
+    $("editRunBtn").addEventListener("click",()=>{for(const [id,value] of [["runIdInput",data.runId],["budgetInput",data.budgetUsd],["baseInput",data.wallets.base],["baseEthInput",data.holdings.baseEth],["baseTaoInput",data.holdings.baseTao],["coldInput",data.wallets.coldkey],["finneyTaoInput",data.holdings.finneyTao],["hotInput",data.wallets.hotkey]])$(id).value=value;$("runDialog").showModal();});
+    $("runForm").addEventListener("submit",e=>{if(e.submitter?.value!=="save")return;data.runId=$("runIdInput").value.trim();data.budgetUsd=Number($("budgetInput").value||0);data.wallets.base=$("baseInput").value.trim();data.holdings.baseEth=$("baseEthInput").value.trim();data.holdings.baseTao=$("baseTaoInput").value.trim();data.wallets.coldkey=$("coldInput").value.trim();data.holdings.finneyTao=$("finneyTaoInput").value.trim();data.wallets.hotkey=$("hotInput").value.trim();data.demo=false;save();});
+    $("editOutputBtn").addEventListener("click",()=>{for(const [id,value] of [["promptInput",data.output.prompt],["modelInput",data.output.model],["costInput",data.output.costUsd],["responseInput",data.output.text],["requestInput",data.output.requestId]])$(id).value=value;$("outputDialog").showModal();});
+    $("outputForm").addEventListener("submit",e=>{if(e.submitter?.value!=="save")return;for(const [field,id] of [["prompt","promptInput"],["model","modelInput"],["costUsd","costInput"],["text","responseInput"],["requestId","requestInput"]])data.output[field]=$(id).value.trim();data.demo=false;save();});
+    $("demoBtn").addEventListener("click",()=>{if(!confirm("Load labeled demo data and replace the current local view?"))return;stopLive();data=example();save();});
+    $("refreshBtn").addEventListener("click",()=>{location.reload();});
+    $("importBtn").addEventListener("click",()=>$("fileInput").click());
+    $("fileInput").addEventListener("change",async e=>{const f=e.target.files?.[0];if(!f)return;try{data=normalize(JSON.parse(await f.text()));stopLive();save();banner(`Imported ${f.name}`);}catch(err){banner(`Import failed: ${err.message}`);}e.target.value="";});
+    $("exportBtn").addEventListener("click",()=>{const blob=new Blob([JSON.stringify(data,null,2)+"\n"],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=`${(data.runId||"bittensor-poc").replace(/[^a-z0-9_-]/gi,"_")}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);});
+    $("copyFunding").addEventListener("click",async()=>{if(!isBaseAddress(data.wallets.base)||data.demo)return;try{await navigator.clipboard.writeText(data.wallets.base);banner("Base funding address copied. Verify it in your wallet before sending.");}catch{banner("Clipboard unavailable. Select the address manually.");}});
+    for(const [id,direction] of [["flowPrev",-1],["flowNext",1]])$(id).addEventListener("click",()=>{$("flow").scrollBy({left:direction*($("flow").firstElementChild?.getBoundingClientRect().width+12||300),behavior:"smooth"});});
+    function stopLive(){live=false;try{localStorage.setItem(LIVE_PREF,"false");}catch{}if(timer)clearInterval(timer);timer=null;render();}
+    async function poll(){try{const response=await fetch(`status.json?t=${Date.now()}`,{cache:"no-store"});if(!response.ok)throw Error(`HTTP ${response.status}`);const incoming=normalize(await response.json());if(JSON.stringify(incoming)!==JSON.stringify(data)){data=incoming;try{localStorage.setItem(STORAGE,JSON.stringify(data));}catch{}render();}}catch(err){banner(`Live file unavailable: ${err.message}. Keep this folder served over localhost and check status.json.`);stopLive();}}
+    $("liveBtn").addEventListener("click",async()=>{if(live){stopLive();return;}if(location.protocol==="file:"){banner("Live polling needs a local server. Run: python3 -m http.server 8766, then open http://127.0.0.1:8766/");return;}live=true;try{localStorage.setItem(LIVE_PREF,"true");}catch{}render();await poll();if(live)timer=setInterval(poll,3000);});
+    render();
+    if((location.protocol==="http:"||location.protocol==="https:")&&localStorage.getItem(LIVE_PREF)!=="false"){live=true;render();poll().then(()=>{if(live)timer=setInterval(poll,3000);});}
+  </script>
+</body>
+</html>
